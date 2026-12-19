@@ -1,0 +1,274 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lody u Kotka - Panel zarządzania</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- NAGŁÓWEK -->
+        <header class="header">
+
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 42 L12 8 L38 25 Q50 18 62 25 L88 8 L83 42
+                             Q94 53 88 72 Q80 91 50 91 Q20 91 12 72 Q6 53 17 42Z"
+                          fill="#17191d" stroke="#777b82" stroke-width="2"/>
+
+                    <path d="M25 51 Q36 40 45 52 Q36 62 25 51Z" fill="#e9c65e"/>
+                    <path d="M55 52 Q64 40 75 51 Q64 62 55 52Z" fill="#e9c65e"/>
+
+                    <ellipse cx="35" cy="51" rx="3" ry="6" fill="#17191d"/>
+                    <ellipse cx="65" cy="51" rx="3" ry="6" fill="#17191d"/>
+
+                    <path d="M45 67 L55 67 L50 73Z" fill="#c58b91"/>
+
+                    <path d="M50 73 Q43 82 36 76 M50 73 Q57 82 64 76"
+                          fill="none" stroke="#aaa" stroke-width="2"/>
+
+                    <path d="M23 70 L4 65 M23 76 L4 78 M77 70 L96 65 M77 76 L96 78"
+                          stroke="#aaa" stroke-width="1.5"/>
+
+                    <path d="M23 88 Q18 75 32 77 Q42 77 43 90
+                             M57 90 Q58 77 68 77 Q82 75 77 88"
+                          fill="#17191d" stroke="#777b82" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h1>LODY U KOTKA</h1>
+                <p>Wewnętrzny system zarządzania</p>
+            </div>
+
+        </header>
+
+
+        <!-- TYTUŁ PANELU -->
+        <section>
+
+            <h2>Panel zarządzania</h2>
+
+            <p class="subtitle">
+                Witaj! Wybierz moduł, z którego chcesz korzystać.
+            </p>
+
+
+            <!-- PANELE INFORMACYJNE -->
+            <div class="info-panels">
+
+                <!-- POGODA -->
+                <div class="weather-card">
+
+                    <div>
+                        <span class="weather-label">
+                            POGODA NA ZEWNĄTRZ
+                        </span>
+
+                        <h3>Bełżyce</h3>
+
+                        <p id="weather-description">
+                            Pobieranie pogody...
+                        </p>
+                    </div>
+
+                    <div class="weather-right">
+                        <span id="weather-icon">🌤️</span>
+                        <strong id="weather-temp">--°C</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPERATURY LODÓWEK -->
+                <div class="fridge-card">
+
+                    <div class="fridge-header">
+
+                        <span class="weather-label">
+                            TEMPERATURY LODÓWEK
+                        </span>
+
+                        <span class="fridge-status">
+                            DANE TESTOWE
+                        </span>
+
+                    </div>
+
+                    <div class="fridge-list">
+
+                        <div class="fridge-item">
+                            <span>Sklep nr 1</span>
+                            <strong>-18°C</strong>
+                        </div>
+
+                        <div class="fridge-item">
+                            <span>Sklep nr 2</span>
+                            <strong>-20°C</strong>
+                        </div>
+
+                        <div class="fridge-item">
+                            <span>Sklep nr 3</span>
+                            <strong>-19°C</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODUŁY SYSTEMU -->
+            <div class="modules">
+
+                <div class="module">
+
+                    <div class="icon">📦</div>
+
+                    <h3>Magazyn</h3>
+
+                    <p>
+                        Kontrola stanów produktów w trzech punktach sprzedaży.
+                    </p>
+
+                </div>
+
+
+                <div class="module">
+
+                    <div class="icon">📅</div>
+
+                    <h3>Grafiki pracy</h3>
+
+                    <p>
+                        Planowanie czasu pracy i zatwierdzanie grafików.
+                    </p>
+
+                </div>
+
+
+                <div class="module">
+
+                    <div class="icon">👥</div>
+
+                    <h3>Pracownicy</h3>
+
+                    <p>
+                        Zarządzanie personelem i przypisaniem do punktów.
+                    </p>
+
+                </div>
+
+
+                <div class="module">
+
+                    <div class="icon">⚙️</div>
+
+                    <h3>Ustawienia</h3>
+
+                    <p>
+                        Konfiguracja systemu i zarządzanie kontami.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- POBIERANIE AKTUALNEJ POGODY -->
+    <script>
+
+        async function pobierzPogode() {
+
+            try {
+
+                const geo = await fetch(
+                    "https://geocoding-api.open-meteo.com/v1/search?name=Bełżyce&count=1&language=pl&format=json"
+                );
+
+                const geoData = await geo.json();
+
+                if (!geoData.results || !geoData.results.length) {
+                    throw new Error("Nie znaleziono lokalizacji");
+                }
+
+                const miejsce = geoData.results[0];
+
+                const response = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${miejsce.latitude}&longitude=${miejsce.longitude}&current=temperature_2m,weather_code&timezone=Europe%2FWarsaw`
+                );
+
+                const data = await response.json();
+
+                const temp = data.current.temperature_2m;
+                const code = data.current.weather_code;
+
+                document.getElementById("weather-temp").textContent =
+                    Math.round(temp) + "°C";
+
+                let opis = "Zachmurzenie";
+                let ikona = "☁️";
+
+                if (code === 0) {
+                    opis = "Bezchmurnie";
+                    ikona = "☀️";
+
+                } else if ([1, 2].includes(code)) {
+                    opis = "Częściowe zachmurzenie";
+                    ikona = "🌤️";
+
+                } else if (code === 3) {
+                    opis = "Duże zachmurzenie";
+                    ikona = "☁️";
+
+                } else if ([45, 48].includes(code)) {
+                    opis = "Mgła";
+                    ikona = "🌫️";
+
+                } else if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
+                    opis = "Opady deszczu";
+                    ikona = "🌧️";
+
+                } else if ([71, 73, 75, 77, 85, 86].includes(code)) {
+                    opis = "Opady śniegu";
+                    ikona = "❄️";
+
+                } else if ([95, 96, 99].includes(code)) {
+                    opis = "Burza";
+                    ikona = "⛈️";
+                }
+
+                document.getElementById("weather-description").textContent = opis;
+
+                document.getElementById("weather-icon").textContent = ikona;
+
+            } catch (error) {
+
+                document.getElementById("weather-description").textContent =
+                    "Nie udało się pobrać pogody";
+
+                console.error("Błąd pobierania pogody:", error);
+
+            }
+
+        }
+
+        pobierzPogode();
+
+    </script>
+
+</body>
+</html>

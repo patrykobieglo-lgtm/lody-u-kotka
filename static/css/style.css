@@ -1,0 +1,267 @@
+
+/* ========================================
+   LODY U KOTKA - GŁÓWNY STYL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #17191d;
+    color: #f5f1e8;
+}
+
+/* ========================================
+   GŁÓWNY KONTENER
+======================================== */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* ========================================
+   NAGŁÓWEK I LOGO
+======================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 65px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+}
+
+.logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #aaa;
+    margin: 5px 0 0;
+}
+
+/* ========================================
+   PANEL ZARZĄDZANIA
+======================================== */
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+/* ========================================
+   PANELE INFORMACYJNE
+======================================== */
+
+.info-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   PANEL POGODOWY
+======================================== */
+
+.weather-card {
+    background: linear-gradient(135deg, #292d34, #343a43);
+    border: 1px solid #454b55;
+    border-radius: 16px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.weather-label {
+    color: #e8bd70;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.weather-card h3 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.weather-card p {
+    color: #aaa;
+    margin: 0;
+}
+
+.weather-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.weather-right span {
+    font-size: 38px;
+}
+
+.weather-right strong {
+    font-size: 34px;
+    color: #f5f1e8;
+}
+
+/* ========================================
+   PANEL TEMPERATUR LODÓWEK
+======================================== */
+
+.fridge-card {
+    background: linear-gradient(135deg, #292d34, #343a43);
+    border: 1px solid #454b55;
+    border-radius: 16px;
+    padding: 22px 28px;
+}
+
+.fridge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.fridge-status {
+    color: #e8bd70;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.fridge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fridge-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    background: #22262c;
+    border-radius: 8px;
+    color: #c5c8ce;
+}
+
+.fridge-item strong {
+    color: #e8bd70;
+    font-size: 18px;
+}
+
+/* ========================================
+   KAFELKI MODUŁÓW
+======================================== */
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.module {
+    background: #292d34;
+    border: 1px solid #393e47;
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.2s;
+}
+
+.module:hover {
+    border-color: #e8bd70;
+    transform: translateY(-3px);
+}
+
+.module .icon {
+    font-size: 32px;
+}
+
+.module h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.module p {
+    color: #aaa;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* ========================================
+   WERSJA MOBILNA
+======================================== */
+
+@media (max-width: 800px) {
+
+    .info-panels {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 18px;
+    }
+
+    .header {
+        margin-bottom: 40px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .modules {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-card {
+        padding: 18px;
+    }
+
+    .weather-right {
+        gap: 8px;
+    }
+
+    .weather-right strong {
+        font-size: 27px;
+    }
+
+    .fridge-card {
+        padding: 18px;
+    }
+
+}
