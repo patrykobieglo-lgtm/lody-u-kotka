@@ -241,3 +241,48 @@ p.help {
 #content-related .actionlist li {
     border-bottom: 1px solid #393e47;
 }
+
+/* ========================================
+   STRONA LOGOWANIA ADMINISTRATORA
+======================================== */
+
+body.login {
+    background: #17191d !important;
+    color: #f5f1e8 !important;
+}
+
+body.login #container {
+    background: #17191d !important;
+    border: 1px solid #454b55;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+body.login #header {
+    background: #17191d !important;
+    border-bottom: 1px solid #454b55;
+}
+
+body.login #content {
+    background: #17191d !important;
+    color: #f5f1e8 !important;
+}
+
+body.login label {
+    color: #f5f1e8 !important;
+}
+
+body.login input {
+    background: #22262c !important;
+    color: #f5f1e8 !important;
+    border: 1px solid #454b55 !important;
+}
+
+body.login input:focus {
+    border-color: #e8bd70 !important;
+}
+
+body.login .submit-row input {
+    background: #e8bd70 !important;
+    color: #17191d !important;
+}

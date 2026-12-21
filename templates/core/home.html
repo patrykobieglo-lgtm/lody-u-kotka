@@ -60,11 +60,21 @@
                 Witaj! Wybierz moduł, z którego chcesz korzystać.
             </p>
 {% if user.is_authenticated and user.is_staff %}
+
     <div class="admin-link-container">
         <a href="{% url 'admin:index' %}" class="admin-link">
-            ⚙ Administracja
+            ⚙ Panel administratora
         </a>
     </div>
+
+{% elif not user.is_authenticated %}
+
+    <div class="admin-link-container">
+        <a href="{% url 'admin:login' %}" class="admin-link">
+            🔐 Zaloguj do administracji
+        </a>
+    </div>
+
 {% endif %}
             <!-- PANELE INFORMACYJNE -->
             <div class="info-panels">
