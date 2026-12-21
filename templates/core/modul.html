@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ tytul }} | Lody u Kotka</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 42 L12 8 L38 25 Q50 18 62 25 L88 8 L83 42
+                             Q94 53 88 72 Q80 91 50 91 Q20 91 12 72 Q6 53 17 42Z"
+                          fill="#17191d" stroke="#777b82" stroke-width="2"/>
+
+                    <path d="M25 51 Q36 40 45 52 Q36 62 25 51Z" fill="#e9c65e"/>
+                    <path d="M55 52 Q64 40 75 51 Q64 62 55 52Z" fill="#e9c65e"/>
+
+                    <ellipse cx="35" cy="51" rx="3" ry="6" fill="#17191d"/>
+                    <ellipse cx="65" cy="51" rx="3" ry="6" fill="#17191d"/>
+
+                    <path d="M45 67 L55 67 L50 73Z" fill="#c58b91"/>
+
+                    <path d="M50 73 Q43 82 36 76 M50 73 Q57 82 64 76"
+                          fill="none" stroke="#aaa" stroke-width="2"/>
+
+                    <path d="M23 70 L4 65 M23 76 L4 78 M77 70 L96 65 M77 76 L96 78"
+                          stroke="#aaa" stroke-width="1.5"/>
+
+                    <path d="M23 88 Q18 75 32 77 Q42 77 43 90
+                             M57 90 Q58 77 68 77 Q82 75 77 88"
+                          fill="#17191d" stroke="#777b82" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h1>LODY U KOTKA</h1>
+                <p>Wewnętrzny system zarządzania</p>
+            </div>
+
+        </header>
+
+        <section>
+
+            <h2>Panel zarządzania</h2>
+
+            <main class="module-content">
+
+                <div class="module-icon">{{ ikona }}</div>
+
+                <h2>{{ tytul }}</h2>
+
+                <p>{{ opis }}</p>
+
+                <a href="{% url 'home' %}" class="back-button">
+                    ← Powrót do strony głównej
+                </a>
+
+            </main>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

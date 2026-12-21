@@ -1,0 +1,18 @@
+
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Lody u Kotka | Administracja{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        🐈 LODY U KOTKA – ADMINISTRACJA
+    </a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+{% endblock %}

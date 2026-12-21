@@ -51,7 +51,6 @@
 
         </header>
 
-
         <!-- TYTUŁ PANELU -->
         <section>
 
@@ -60,8 +59,13 @@
             <p class="subtitle">
                 Witaj! Wybierz moduł, z którego chcesz korzystać.
             </p>
-
-
+{% if user.is_authenticated and user.is_staff %}
+    <div class="admin-link-container">
+        <a href="{% url 'admin:index' %}" class="admin-link">
+            ⚙ Administracja
+        </a>
+    </div>
+{% endif %}
             <!-- PANELE INFORMACYJNE -->
             <div class="info-panels">
 
@@ -87,7 +91,6 @@
 
                 </div>
 
-
                 <!-- TEMPERATURY LODÓWEK -->
                 <div class="fridge-card">
 
@@ -106,17 +109,17 @@
                     <div class="fridge-list">
 
                         <div class="fridge-item">
-                            <span>Sklep nr 1</span>
+                            <span>Rynek</span>
                             <strong>-18°C</strong>
                         </div>
 
                         <div class="fridge-item">
-                            <span>Sklep nr 2</span>
+                            <span>Wojciechów</span>
                             <strong>-20°C</strong>
                         </div>
 
                         <div class="fridge-item">
-                            <span>Sklep nr 3</span>
+                            <span>Wilczyńskiego dom</span>
                             <strong>-19°C</strong>
                         </div>
 
@@ -126,67 +129,46 @@
 
             </div>
 
-
             <!-- MODUŁY SYSTEMU -->
             <div class="modules">
 
-                <div class="module">
-
+                <a href="{% url 'magazyn' %}" class="module">
                     <div class="icon">📦</div>
-
                     <h3>Magazyn</h3>
-
                     <p>
                         Kontrola stanów produktów w trzech punktach sprzedaży.
                     </p>
+                </a>
 
-                </div>
-
-
-                <div class="module">
-
+                <a href="{% url 'grafiki' %}" class="module">
                     <div class="icon">📅</div>
-
                     <h3>Grafiki pracy</h3>
-
                     <p>
                         Planowanie czasu pracy i zatwierdzanie grafików.
                     </p>
+                </a>
 
-                </div>
-
-
-                <div class="module">
-
+                <a href="{% url 'pracownicy' %}" class="module">
                     <div class="icon">👥</div>
-
                     <h3>Pracownicy</h3>
-
                     <p>
                         Zarządzanie personelem i przypisaniem do punktów.
                     </p>
+                </a>
 
-                </div>
-
-
-                <div class="module">
-
+                <a href="{% url 'ustawienia' %}" class="module">
                     <div class="icon">⚙️</div>
-
                     <h3>Ustawienia</h3>
-
                     <p>
                         Konfiguracja systemu i zarządzanie kontami.
                     </p>
-
-                </div>
+                </a>
 
             </div>
 
         </section>
 
     </main>
-
 
     <!-- POBIERANIE AKTUALNEJ POGODY -->
     <script>
@@ -252,7 +234,6 @@
                 }
 
                 document.getElementById("weather-description").textContent = opis;
-
                 document.getElementById("weather-icon").textContent = ikona;
 
             } catch (error) {

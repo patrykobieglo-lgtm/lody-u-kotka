@@ -154,7 +154,7 @@ USE_TZ = True
 # PLIKI STATYCZNE CSS / JS / OBRAZY
 # ==========================================
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 

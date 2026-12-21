@@ -187,6 +187,10 @@ h2 {
 }
 
 .module {
+    display: block;
+    text-decoration: none !important;
+    color: #f5f1e8 !important;
+
     background: #292d34;
     border: 1px solid #393e47;
     border-radius: 16px;
@@ -194,24 +198,93 @@ h2 {
     transition: 0.2s;
 }
 
+/* Kolory linków we wszystkich stanach */
+
+.module:link,
+.module:visited,
+.module:hover,
+.module:active {
+    color: #f5f1e8 !important;
+    text-decoration: none !important;
+}
+
 .module:hover {
     border-color: #e8bd70;
     transform: translateY(-3px);
+    background: #30353e;
 }
 
 .module .icon {
     font-size: 32px;
 }
 
-.module h3 {
+.module h3,
+.module:link h3,
+.module:visited h3,
+.module:hover h3,
+.module:active h3 {
     font-size: 21px;
     margin-bottom: 8px;
+    color: #e8bd70 !important;
+    text-decoration: none !important;
 }
 
-.module p {
-    color: #aaa;
+.module p,
+.module:link p,
+.module:visited p,
+.module:hover p,
+.module:active p {
+    color: #aaa !important;
     margin-bottom: 0;
     line-height: 1.5;
+    text-decoration: none !important;
+}
+
+.module:focus-visible {
+    outline: 2px solid #e8bd70;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   STRONY POSZCZEGÓLNYCH MODUŁÓW
+======================================== */
+
+.module-content {
+    background: #292d34;
+    border: 1px solid #393e47;
+    border-radius: 16px;
+    padding: 35px;
+    margin-top: 20px;
+}
+
+.module-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.module-content h2 {
+    color: #e8bd70;
+}
+
+.module-content p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #e8bd70;
+    color: #17191d !important;
+    text-decoration: none !important;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #f5d28e;
 }
 
 /* ========================================
@@ -264,4 +337,38 @@ h2 {
         padding: 18px;
     }
 
+    .module {
+        padding: 24px;
+    }
+
+    .module-content {
+        padding: 24px;
+    }
+
+}
+/* ========================================
+   LINK DO PANELU ADMINISTRATORA
+======================================== */
+
+.admin-link-container {
+    margin-bottom: 25px;
+}
+
+.admin-link {
+    display: inline-block;
+    color: #e8bd70 !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 9px 15px;
+    border: 1px solid #454b55;
+    border-radius: 8px;
+    background: #22262c;
+    transition: 0.2s;
+}
+
+.admin-link:hover {
+    background: #343a43;
+    border-color: #e8bd70;
+    color: #f5d28e !important;
 }

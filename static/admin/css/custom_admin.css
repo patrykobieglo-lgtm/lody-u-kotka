@@ -1,0 +1,243 @@
+
+/* ========================================
+   LODY U KOTKA - PANEL ADMINISTRATORA
+======================================== */
+
+:root {
+    --primary: #292d34;
+    --secondary: #17191d;
+    --accent: #e8bd70;
+    --primary-fg: #f5f1e8;
+    --body-fg: #f5f1e8;
+    --body-bg: #17191d;
+    --header-color: #f5f1e8;
+    --header-branding-color: #e8bd70;
+    --header-bg: #17191d;
+    --breadcrumbs-fg: #f5f1e8;
+    --breadcrumbs-link-fg: #e8bd70;
+    --breadcrumbs-bg: #292d34;
+    --link-fg: #e8bd70;
+    --link-hover-color: #f5d28e;
+    --link-selected-fg: #f5d28e;
+    --hairline-color: #454b55;
+    --border-color: #454b55;
+    --button-bg: #e8bd70;
+    --button-hover-bg: #f5d28e;
+    --default-button-bg: #b98c45;
+    --default-button-hover-bg: #d3a85d;
+    --close-button-bg: #454b55;
+    --close-button-hover-bg: #59616c;
+}
+
+body {
+    background: #17191d;
+    color: #f5f1e8;
+}
+
+#header {
+    background: #17191d;
+    color: #f5f1e8;
+    border-bottom: 1px solid #454b55;
+}
+
+#branding h1,
+#branding h1 a {
+    color: #e8bd70;
+    font-weight: bold;
+}
+
+#user-tools {
+    color: #aaa;
+}
+
+#user-tools a {
+    color: #e8bd70;
+}
+
+div.breadcrumbs {
+    background: #292d34;
+    color: #aaa;
+}
+
+div.breadcrumbs a {
+    color: #e8bd70;
+}
+
+.module,
+.inline-group {
+    background: #292d34;
+    border: 1px solid #393e47;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #343a43;
+    color: #e8bd70;
+}
+
+#content h1 {
+    color: #f5f1e8;
+}
+
+a:link,
+a:visited {
+    color: #e8bd70;
+}
+
+a:hover {
+    color: #f5d28e;
+}
+
+th {
+    background: #343a43;
+    color: #e8bd70;
+}
+
+td,
+th {
+    border-bottom: 1px solid #393e47;
+}
+
+tr:nth-child(even) {
+    background: #22262c;
+}
+
+tr:nth-child(odd) {
+    background: #292d34;
+}
+
+input,
+select,
+textarea {
+    background: #22262c !important;
+    color: #f5f1e8 !important;
+    border: 1px solid #454b55 !important;
+    border-radius: 5px;
+    padding: 7px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #e8bd70 !important;
+    outline: none;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: #e8bd70 !important;
+    color: #17191d !important;
+    border: none !important;
+    border-radius: 6px;
+    font-weight: bold;
+    padding: 9px 14px;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: #f5d28e !important;
+}
+
+.object-tools a {
+    background: #e8bd70 !important;
+    color: #17191d !important;
+    border-radius: 6px;
+}
+
+.object-tools a:hover {
+    background: #f5d28e !important;
+}
+
+.messagelist li {
+    background: #292d34;
+    color: #f5f1e8;
+    border: 1px solid #454b55;
+}
+
+.help,
+.helptext,
+p.help {
+    color: #aaa;
+}
+
+.selector-chosen h2 {
+    background: #343a43;
+}
+
+#changelist-filter {
+    background: #292d34;
+    border-left: 1px solid #454b55;
+}
+
+#changelist-filter h2,
+#changelist-filter h3 {
+    color: #e8bd70;
+}
+
+#changelist-filter li.selected a {
+    color: #e8bd70;
+}
+
+.paginator {
+    color: #aaa;
+}
+
+.module table {
+    background: #292d34;
+}
+
+/* ========================================
+   PANEL OSTATNICH DZIAŁAŃ
+======================================== */
+
+#content-related {
+    background: #292d34 !important;
+    border: 1px solid #454b55;
+    border-radius: 10px;
+    color: #f5f1e8 !important;
+}
+
+#content-related h2 {
+    background: #343a43 !important;
+    color: #e8bd70 !important;
+    border-bottom: 1px solid #454b55;
+}
+
+#content-related h3 {
+    color: #f5f1e8 !important;
+}
+
+#content-related p,
+#content-related li {
+    color: #aaa !important;
+}
+
+#content-related a {
+    color: #e8bd70 !important;
+}
+
+#content-related a:hover {
+    color: #f5d28e !important;
+}
+
+#content-related .module {
+    background: #292d34 !important;
+    border: none !important;
+}
+
+#content-related .actionlist {
+    background: #292d34 !important;
+}
+
+#content-related .actionlist li {
+    border-bottom: 1px solid #393e47;
+}
