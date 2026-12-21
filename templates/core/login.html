@@ -1,0 +1,166 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logowanie – Lody u Kotka</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #17191d;
+            color: #f5f1e8;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            background: #25282e;
+            border: 1px solid #444850;
+            border-radius: 14px;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .logo {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #e8bd70;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #e8bd70;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            background: #17191d;
+            border: 1px solid #555b65;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e8bd70;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #e8bd70;
+            border: none;
+            border-radius: 7px;
+            color: #17191d;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f2ce8b;
+        }
+
+        .error {
+            color: #ff8585;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">🐈</div>
+
+    <h1>LODY U KOTKA</h1>
+
+    <div class="subtitle">
+        Panel pracownika
+    </div>
+
+    {% if form.errors %}
+        <div class="error">
+            Nieprawidłowy login lub hasło.
+        </div>
+    {% endif %}
+
+    {% for message in messages %}
+        <div class="error">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <label for="id_username">Login</label>
+        <input
+            type="text"
+            name="username"
+            id="id_username"
+            placeholder="Wpisz login"
+            required
+            autofocus
+        >
+
+        <label for="id_password">Hasło</label>
+        <input
+            type="password"
+            name="password"
+            id="id_password"
+            placeholder="Wpisz hasło"
+            required
+        >
+
+        <button type="submit">
+            ZALOGUJ SIĘ
+        </button>
+    </form>
+
+    <div class="footer">
+        Lody u Kotka © 2026
+    </div>
+
+</div>
+
+</body>
+</html>

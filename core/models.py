@@ -1,5 +1,6 @@
 
 from django.db import models
+from django.conf import settings
 
 
 class Produkt(models.Model):
@@ -64,32 +65,89 @@ class StanMagazynowy(models.Model):
         return f"{self.produkt} - {self.lokalizacja}: {self.ilosc} szt."
 
 
+class ProfilPracownika(models.Model):
+    uzytkownik = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="profil_pracownika"
+    )
+
+    lokalizacja = models.ForeignKey(
+        Lokalizacja,
+        on_delete=models.PROTECT,
+        related_name="pracownicy",
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return f"{self.uzytkownik.username} - {self.lokalizacja}"
+
+    class Meta:
+        verbose_name = "Profil pracownika"
+        verbose_name_plural = "Profile pracowników"
+
+
 class Zapotrzebowanie(models.Model):
+
     STATUSY = [
         ("NOWE", "Nowe"),
-        ("PRZYGOTOWANE", "Przygotowane"),
+        ("ZATWIERDZONE", "Zatwierdzone"),
+        ("ODRZUCONE", "Odrzucone"),
         ("DOSTARCZONE", "Dostarczone"),
     ]
 
     punkt = models.ForeignKey(
         Lokalizacja,
-        on_delete=models.CASCADE,
-        related_name="zapotrzebowania"
-    )
-
-    produkt = models.ForeignKey(
-        Produkt,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="zapotrzebowania"
     )
 
     data_dostawy = models.DateField()
-    ilosc = models.PositiveIntegerField(default=0)
 
     status = models.CharField(
         max_length=20,
         choices=STATUSY,
         default="NOWE"
+    )
+
+    uwagi_admina = models.TextField(
+        blank=True,
+        verbose_name="Uwagi administratora"
+    )
+
+    utworzyl = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="utworzone_zapotrzebowania"
+    )
+
+    zatwierdzil = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="zatwierdzone_zapotrzebowania"
+    )
+
+    data_zatwierdzenia = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    zrealizowal = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="zrealizowane_zapotrzebowania"
+    )
+
+    data_dostarczenia = models.DateTimeField(
+        null=True,
+        blank=True
     )
 
     data_utworzenia = models.DateTimeField(auto_now_add=True)
@@ -100,4 +158,42 @@ class Zapotrzebowanie(models.Model):
         verbose_name_plural = "Zapotrzebowania"
 
     def __str__(self):
-        return f"{self.punkt} - {self.produkt}: {self.ilosc} szt."
+        return f"{self.punkt} - dostawa {self.data_dostawy}"
+
+
+class PozycjaZapotrzebowania(models.Model):
+
+    zapotrzebowanie = models.ForeignKey(
+        Zapotrzebowanie,
+        on_delete=models.CASCADE,
+        related_name="pozycje"
+    )
+
+    produkt = models.ForeignKey(
+        Produkt,
+        on_delete=models.PROTECT,
+        related_name="pozycje_zapotrzebowan"
+    )
+
+    ilosc = models.PositiveIntegerField(
+        verbose_name="Ilość zgłoszona"
+    )
+
+    ilosc_zatwierdzona = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        verbose_name="Ilość zatwierdzona"
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["zapotrzebowanie", "produkt"],
+                name="unikalny_produkt_w_zapotrzebowaniu"
+            )
+        ]
+        verbose_name = "Pozycja zapotrzebowania"
+        verbose_name_plural = "Pozycje zapotrzebowania"
+
+    def __str__(self):
+        return f"{self.produkt} - {self.ilosc} szt."
